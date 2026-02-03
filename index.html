@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pagamento - Scalefy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .payment-method {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+    }
+    .payment-method.active {
+      border-color: #4CAF50;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .hidden {
+      display: none;
+    }
+    #resultado {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pagamento Scalefy</h1>
+
+  <!-- Dados Gerais -->
+ <!-- Dados Gerais -->
+<!-- Dados Gerais -->
+<div>
+  <input id="amount" type="number" step="0.01" placeholder="Valor (ex: 10.50)" required>
+  <input id="description" type="text" placeholder="Descrição do produto" required>
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="cpf" type="text" placeholder="CPF (somente números)" maxlength="11" required>
+  <input id="phone" type="tel" placeholder="Telefone (ex: 11999999999)" maxlength="11" required>
+</div>
+
+<!-- aqui eu faço o método de pagamento -->
+  <h3>Escolha o método de pagamento:</h3>
+  
+  <div class="payment-method active" id="pix-method">
+  <input type="radio" name="payment" value="pix" id="radio-pix" checked>
+  <label for="radio-pix"><strong>PIX</strong> - Pagamento instantâneo</label>
+  </div>
+
+  <div class="payment-method" id="card-method">
+ <input type="radio" name="payment" value="credit_card" id="radio-card">
+ <label for="radio-card"><strong>Cartão de Crédito</strong> - Com autenticação 3DS</label>
+    
+    <!-- campos do cartão (aparecem qnd selecionar) -->
+    <div id="card-fields" class="hidden">
+   <input id="card-number" type="text" placeholder="Número do cartão" maxlength="19">
+  <div style="display: flex; gap: 10px;">
+   <input id="card-month" type="text" placeholder="Mês (MM)" maxlength="2" style="width: 48%;">
+   <input id="card-year" type="text" placeholder="Ano (YY)" maxlength="2" style="width: 48%;">
+  </div>
+  <input id="card-cvv" type="text" placeholder="CVV" maxlength="4">
+   <input id="card-holder" type="text" placeholder="Nome no cartão">
+    </div>
+  </div>
+
+  <button id="btnPagar">Processar Pagamento</button>
+
+  <p id="resultado"></p>
+
+
+  <script type="module" src="https://cdn.carthero.com.br/v1/script.min.js"></script>
+ <script type="module" src="script.js"></script>
+
+
+ 
+</body>
+</html>
+
+
+<!--Type=radio é  um botão de seleção onde só dá pra escolher UMA opção!-->
+<!-- step define qual o intervalo que o número pode ter, tipo 
+step=0.01 até duas casas decimais -->
